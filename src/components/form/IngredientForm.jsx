@@ -1,29 +1,28 @@
+import { useState } from "react"
 import "./IngredientForm.css"
 
 export default function IngredientForms(){
-    const ingredients = ["Chicken", "Oregano", "Tomatoes"]
-    
+   const [ingredients, setIngredients] = useState([])
+
     const ingredientsListItems = ingredients.map(ingredient => (
         <li key={ingredient}>{ingredient}</li>
     ))
 
-    function handleSubmit(event) {
-        event.preventDefault()
-        const formData = new FormData(event.currentTarget)
+    function signup(formData) {
         const newIngredient = formData.get("ingredient")
-        ingredients.push(newIngredient)
-        console.log(ingredients)
+        setIngredients(prevIngredients => [...prevIngredients, newIngredient])
     }
     
 
     return (
         <main>
-            <form onSubmit={handleSubmit} className="add-ingredient-form">
+            <form action={signup} className="add-ingredient-form">
                 <input 
                     type="text"
                     placeholder="e.g. oregano"
                     aria-label="Add ingredient"
                     name="ingredient"
+                    autoComplete="off"
                 />
                 <button>Add ingredient</button>
 
