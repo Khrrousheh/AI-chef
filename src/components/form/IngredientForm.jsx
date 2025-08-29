@@ -24,13 +24,21 @@ export default function IngredientForms(){
                     name="ingredient"
                     autoComplete="off"
                 />
-                <button>Add ingredient</button>
-
-        
+                <button>Add ingredient</button>       
             </form>
-            <ul>
-                {ingredientsListItems}
-            </ul>
+            {ingredientsListItems.length > 0 ? <section>
+                <h2>ingredients list:</h2>
+                <ul className="ingredients-list" aria-live="polite">
+                    {ingredientsListItems}
+                </ul>
+                {ingredientsListItems.length > 3 ? <div className="get-recipe-container">
+                    <div>
+                        <h3>Ready for a recipe?</h3>
+                        <p>Generate a recipe from your list of ingredients.</p>
+                    </div>
+                    <button>Get a recipe</button>
+                </div>: null}
+            </section>: null}
         </main>
     );
 }
