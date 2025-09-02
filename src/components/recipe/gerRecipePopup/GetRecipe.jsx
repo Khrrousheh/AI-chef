@@ -3,7 +3,7 @@ import SuggestedRecipe from "../suggestedRecipe/SuggestedRecipe";
 import "./GetRecipe.css";
 
 
-export default function RecipePopup() {
+export default function RecipePopup(props) {
 
     const [showRecipe, setShowRecipe] = useState(false)
 
@@ -22,7 +22,7 @@ export default function RecipePopup() {
                 </div>
         </div>
         {showRecipe ? 
-        <SuggestedRecipe />
+        <SuggestedRecipe ListItems={props.ListItems}/>
         : null }
         </>
     );
